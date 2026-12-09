@@ -1,0 +1,13 @@
+# Rule: dockerfile.security.missing-user-entrypoint / unpinned-image
+FROM ubuntu:latest
+
+# Rule: dockerfile.security.secrets-in-env
+ENV DATABASE_PASSWORD="ProductionDBPassword123!"
+
+RUN apt-get update && apt-get install -y curl
+
+# Rule: dockerfile.security.curl-pipe-bash
+RUN curl -sSL https://example.com/install.sh | bash
+
+# Rule: dockerfile.security.missing-user
+CMD ["sleep", "infinity"]
