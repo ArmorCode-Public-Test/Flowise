@@ -1,0 +1,23 @@
+{
+  "name": "pnpm-dev-dep-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Checkmarx One SCA test fixture for PROD-4891 (pnpm dev vs prod scope). Intentionally vulnerable versions. Test use only, never deploy.",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@8.15.9",
+  "dependencies": {
+    "lodash": "4.17.15",
+    "minimist": "1.2.5",
+    "axios": "0.21.0"
+  },
+  "devDependencies": {
+    "eslint": "7.32.0",
+    "serialize-javascript": "3.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "minimatch": "3.0.4",
+      "follow-redirects": "1.13.0"
+    }
+  }
+}
