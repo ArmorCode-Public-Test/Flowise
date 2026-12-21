@@ -1,0 +1,42 @@
+name: generate-pnpm-lockfile
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # pnpm version comes from "packageManager" in package.json (pnpm@8.15.9)
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install (creates pnpm-lock.yaml)
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Ground truth (same check the customer used)
+        run: |
+          echo "--- minimatch in PROD tree (expect none) ---"
+          pnpm ls minimatch --prod || true
+          echo "--- minimatch in full tree (expect under eslint) ---"
+          pnpm ls minimatch || true
+          echo "--- lodash in PROD tree ---"
+          pnpm ls lodash --prod || true
+          echo "--- follow-redirects in PROD tree ---"
+          pnpm ls follow-redirects --prod || true
+
+      - name: Commit only the lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pnpm-lock.yaml
+          git commit -m "Add pnpm-lock.yaml" || echo "nothing to commit"
+          git push
